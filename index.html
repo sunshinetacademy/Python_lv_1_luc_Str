@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python - النصوص Strings 📿</title>
+<script src="https://skulpt.org/static/skulpt.min.js"></script>
+<script src="https://skulpt.org/static/skulpt-stdlib.js"></script>
+<style>
+:root {
+  --primary: #6366f1;
+  --secondary: #8b5cf6;
+  --accent: #ec4899;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --dark: #1e293b;
+  --light: #f8fafc;
+  --gray: #64748b;
+  --code-bg: #1e1e1e;
+  --code-text: #d4d4d4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+  color: var(--dark);
+  line-height: 1.8;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.header {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 40px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.header .subtitle {
+  font-size: 1.3rem;
+  opacity: 0.95;
+  margin-bottom: 10px;
+}
+
+.header .quote {
+  font-style: italic;
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  display: inline-block;
+}
+
+.big-emoji {
+  font-size: 5rem;
+  margin: 20px 0;
+  display: block;
+}
+
+.content { padding: 40px; }
+
+.section {
+  margin-bottom: 50px;
+  padding: 30px;
+  background: var(--light);
+  border-radius: 15px;
+  border-right: 5px solid var(--primary);
+}
+
+.section h2 {
+  color: var(--primary);
+  font-size: 2rem;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--primary);
+}
+
+.section h3 {
+  color: var(--secondary);
+  font-size: 1.4rem;
+  margin: 25px 0 15px;
+}
+
+.section h4 {
+  color: var(--dark);
+  font-size: 1.2rem;
+  margin: 20px 0 10px;
+}
+
+.section p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: #334155;
+}
+
+.section ul, .section ol {
+  padding-right: 25px;
+  margin: 15px 0;
+}
+
+.section li {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+.review-box {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  padding: 25px;
+  border-radius: 15px;
+  margin: 20px 0;
+  border: 2px solid var(--warning);
+}
+
+.review-box h3 { color: #92400e; }
+
+.review-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.review-box li {
+  padding: 8px 0;
+  border-bottom: 1px dashed #d97706;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.compare-table th {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.compare-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.compare-table tr:nth-child(even) { background: #f8fafc; }
+.compare-table tr:hover { background: #e0e7ff; }
+
+.code-block {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 20px;
+  border-radius: 10px;
+  margin: 15px 0;
+  direction: ltr;
+  text-align: left;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.95rem;
+  overflow-x: auto;
+  border-right: 4px solid var(--accent);
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.kw { color: #c586c0; font-weight: bold; }
+.fn { color: #dcdcaa; }
+.str { color: #ce9178; }
+.num { color: #b5cea8; }
+.cmt { color: #6a9955; font-style: italic; }
+.var { color: #9cdcfe; }
+
+.callout {
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border-right: 5px solid;
+  font-size: 1.05rem;
+}
+
+.callout-info { background: #dbeafe; border-color: var(--info); }
+.callout-tip { background: #d1fae5; border-color: var(--success); }
+.callout-warn { background: #fee2e2; border-color: var(--danger); }
+.callout-star { background: #fef3c7; border-color: var(--warning); }
+
+.callout h4 { margin-top: 0; margin-bottom: 10px; }
+
+.level-badge {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.level-1 { background: var(--success); }
+.level-2 { background: var(--warning); }
+.level-3 { background: var(--danger); }
+.level-4 { background: var(--accent); }
+
+.ide {
+  background: white;
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.ide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed #e2e8f0;
+}
+
+.ide-title {
+  font-weight: bold;
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+.ide-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.ide-editor {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'Consolas', monospace;
+  font-size: 0.95rem;
+  direction: ltr;
+  text-align: left;
+  min-height: 200px;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  outline: none;
+}
+
+.ide-output {
+  background: #000;
+  color: #0f0;
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'Consolas', monospace;
+  font-size: 0.95rem;
+  direction: ltr;
+  text-align: left;
+  min-height: 200px;
+  overflow-y: auto;
+  line-height: 1.7;
+}
+
+.btn {
+  background: linear-gradient(135deg, var(--success), #059669);
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.simulator {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 3px solid var(--warning);
+  border-radius: 15px;
+  padding: 25px;
+  margin: 25px 0;
+}
+
+.simulator h3 { color: #92400e; margin-bottom: 20px; }
+
+.simulator-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.control-group {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.control-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.control-group input, .control-group select {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.quiz-container {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.quiz-question {
+  background: var(--light);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border-right: 4px solid var(--primary);
+}
+
+.quiz-question h4 {
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.quiz-options { display: grid; gap: 10px; }
+
+.quiz-option {
+  background: white;
+  border: 2px solid #e2e8f0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 1rem;
+}
+
+.quiz-option:hover {
+  border-color: var(--primary);
+  background: #e0e7ff;
+  transform: translateX(-5px);
+}
+
+.quiz-option.correct {
+  background: #d1fae5;
+  border-color: var(--success);
+  font-weight: bold;
+}
+
+.quiz-option.wrong {
+  background: #fee2e2;
+  border-color: var(--danger);
+}
+
+.quiz-score {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary);
+  padding: 20px;
+  background: linear-gradient(135deg, #e0e7ff, #ddd6fe);
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.tasks-container {
+  background: linear-gradient(135deg, #ddd6fe, #e0e7ff);
+  padding: 25px;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
+.task {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  border-right: 5px solid;
+}
+
+.task-easy { border-color: var(--success); }
+.task-medium { border-color: var(--warning); }
+.task-hard { border-color: var(--danger); }
+.task-creative { border-color: var(--accent); }
+
+.task h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.task-points {
+  background: var(--primary);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.hint {
+  background: #fef3c7;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  border-right: 3px solid var(--warning);
+}
+
+.summary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  margin: 30px 0;
+}
+
+.summary h2 {
+  color: white;
+  border-bottom: 3px solid rgba(255,255,255,0.3);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.summary-item {
+  background: rgba(255,255,255,0.15);
+  padding: 15px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.summary-item h4 {
+  color: #fde68a;
+  margin-bottom: 8px;
+}
+
+.next-lecture {
+  background: linear-gradient(135deg, #ec4899, #f59e0b);
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  margin: 30px 0;
+}
+
+.next-lecture h2 { color: white; border: none; }
+.next-lecture .big-emoji { font-size: 4rem; }
+
+.footer-quote {
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, #f8fafc, #e0e7ff);
+  border-radius: 15px;
+  margin: 30px 0;
+  font-size: 1.2rem;
+  color: var(--dark);
+}
+
+.footer-quote p { margin: 10px 0; }
+
+.project-block {
+  background: linear-gradient(135deg, #ddd6fe, #fbcfe8);
+  border: 3px solid var(--accent);
+  border-radius: 15px;
+  padding: 25px;
+  margin: 25px 0;
+}
+
+.project-block h3 { color: var(--accent); margin-bottom: 15px; }
+
+.string-visual {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.char-box {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--info);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 50px;
+  position: relative;
+}
+
+.char-index {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: var(--danger);
+  color: white;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border: 2px solid white;
+}
+
+.char-val {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--dark);
+}
+
+@media (max-width: 768px) {
+  .header h1 { font-size: 2rem; }
+  .section { padding: 20px; }
+  .ide-content { grid-template-columns: 1fr; }
+  .compare-table { font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+  <span class="big-emoji">📿</span>
+  <h1>Python - النصوص Strings</h1>
+  <div class="subtitle">النصوص: كيف يتعامل الكمبيوتر مع الكلام والحروف! ✍️</div>
+  <div class="quote">"علّم الكمبيوتر كيف يقرأ ويكتب ويتلاعب بالكلمات!"</div>
+</div>
+
+<div class="content">
+
+<!-- مراجعة -->
+<div class="section">
+  <h2>🏆 مراجعة سريعة - ما تعلمناه سابقاً</h2>
+  <p>أنت الآن تمتلك أدوات أساسية للتحكم في البرنامج!</p>
+
+  <div class="review-box">
+    <h3>✅ المحاضرات السابقة:</h3>
+    <ul>
+      <li>✅ <code>print()</code> - عرض النتائج على الشاشة</li>
+      <li>✅ <strong>المتغيرات</strong> - صناديق لحفظ البيانات</li>
+      <li>✅ <strong>أنواع البيانات</strong> - أرقام، نصوص، بوليان</li>
+      <li>✅ <code>input()</code> - أخذ بيانات من المستخدم</li>
+      <li>✅ <strong>العمليات الحسابية</strong> - جمع، طرح، ضرب، قسمة</li>
+      <li>✅ <code>if / elif / else</code> - اتخاذ القرارات</li>
+    </ul>
+  </div>
+
+  <h3>🎯 اليوم:</h3>
+  <ul>
+    <li>🆕 الغوص عميقاً في عالم <strong>النصوص (Strings)</strong></li>
+    <li>🛠️ تعلّم دوال النصوص القوية</li>
+    <li>🎨 بناء مشاريع إبداعية بالكلمات!</li>
+  </ul>
+
+  <div class="callout callout-warn">
+    <h4>🤔 سؤال سريع للمراجعة:</h4>
+    <p>ما نوع البيانات الذي يرجعه <code>input()</code> دائماً؟</p>
+    <ul style="list-style: none; padding: 0;">
+      <li>◻️ int (عدد صحيح)</li>
+      <li>◼️ str (نص) ✅</li>
+      <li>◻️ float (عشري)</li>
+    </ul>
+    <p><strong>يعني:</strong> كل ما يدخله المستخدم هو <strong>نص (String)</strong>! عشان كده لازم نفهم النصوص كويس! 🎯</p>
+  </div>
+</div>
+
+<!-- التشبيه الذهني -->
+<div class="section">
+  <h2>🧠 التشبيه الذهني - عقد الخرز! 📿</h2>
+
+  <p>تخيل إن النص (String) زي <strong>عقد من الخرز</strong>. كل حرف = خرزة!</p>
+
+  <div class="string-visual">
+    <div class="char-box">
+      <div class="char-index">0</div>
+      <div class="char-val">P</div>
+    </div>
+    <div class="char-box">
+      <div class="char-index">1</div>
+      <div class="char-val">y</div>
+    </div>
+    <div class="char-box">
+      <div class="char-index">2</div>
+      <div class="char-val">t</div>
+    </div>
+    <div class="char-box">
+      <div class="char-index">3</div>
+      <div class="char-val">h</div>
+    </div>
+    <div class="char-box">
+      <div class="char-index">4</div>
+      <div class="char-val">o</div>
+    </div>
+    <div class="char-box">
+      <div class="char-index">5</div>
+      <div class="char-val">n</div>
+    </div>
+  </div>
+
+  <p>كل خرزة (حرف) ليها <strong>رقم</strong> (Index) عشان نعرفها ونوصلها.</p>
+  <p>والرقم بيبدأ من <strong>صفر (0)</strong> زي ما اتعلمنا! 🎯</p>
+
+  <div class="callout callout-info">
+    <h4>💡 هل تعلم؟</h4>
+    <p>حتى المسافة <code>" "</code> تعتبر حرف! والأرقام جوه النص <code>"123"</code> مش أرقام حقيقية، دي حروف!</p>
+    <ul>
+      <li><code>"Hello"</code> = 5 أحرف</li>
+      <li><code>"Hi!"</code> = 3 أحرف (بما فيهم علامة التعجب)</li>
+      <li><code>" "</code> = حرف واحد (مسافة)</li>
+      <li><code>""</code> = نص فارغ (صفر أحرف)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- الأهداف -->
+<div class="section">
+  <h2>🎯 أهداف اليوم</h2>
+  <ul>
+    <li>📝 تعلّم إنشاء النصوص بأنواعها</li>
+    <li>🔗 تعلّم دمج النصوص (Concatenation)</li>
+    <li>🔢 تعلّم الوصول لحرف معين (Indexing)</li>
+    <li>✂️ تعلّم تقطيع النصوص (Slicing)</li>
+    <li>🛠️ تعلّم دوال النصوص القوية</li>
+    <li>🎨 تعلّم f-strings (النصوص الذكية)</li>
+    <li>🎮 بناء مشاريع إبداعية!</li>
+  </ul>
+</div>
+
+<!-- المستوى الأول -->
+<div class="section">
+  <h2><span class="level-badge level-1">المستوى الأول</span> 🟢 إنشاء النصوص</h2>
+
+  <div class="callout callout-info">
+    <h4>📐 الشكل العام:</h4>
+    <div class="code-block"><span class="var">text</span> = <span class="str">"Hello World"</span>   <span class="cmt"># علامات تنصيص مزدوجة</span>
+<span class="var">text</span> = <span class="str">'Hello World'</span>   <span class="cmt"># علامات تنصيص مفردة</span></div>
+  </div>
+
+  <h3>🐍 مثال 1: إنشاء نصوص بسيطة</h3>
+  <div class="code-block"><span class="var">name</span> = <span class="str">"Ahmed"</span>
+<span class="var">message</span> = <span class="str">'Welcome to Python!'</span>
+<span class="var">empty</span> = <span class="str">""</span>
+
+<span class="fn">print</span>(name)
+<span class="fn">print</span>(message)
+<span class="fn">print</span>(<span class="fn">type</span>(name))  <span class="cmt"># &lt;class 'str'&gt;</span></div>
+
+  <h3>🐍 مثال 2: دمج النصوص (Concatenation)</h3>
+  <div class="code-block"><span class="var">first</span> = <span class="str">"Hello"</span>
+<span class="var">second</span> = <span class="str">"World"</span>
+
+<span class="cmt"># دمج بـ +</span>
+<span class="fn">print</span>(first + <span class="str">" "</span> + second)  <span class="cmt"># Hello World</span>
+
+<span class="cmt"># تكرار بـ *</span>
+<span class="fn">print</span>(<span class="str">"⭐"</span> * <span class="num">5</span>)  <span class="cmt"># ⭐⭐⭐⭐⭐</span></div>
+
+  <div class="ide">
+    <div class="ide-header">
+      <span class="ide-title">🎮 جربها بنفسك</span>
+    </div>
+    <div class="ide-content">
+      <div class="ide-editor" contenteditable="true" id="editor1">first_name = "Ahmed"
+last_name = "Ali"
+
+# دمج الأسماء
+full_name = first_name + " " + last_name
+print("Full Name:", full_name)
+
+# تكرار
+print("Stars:", "⭐" * 10)
+print("Line:", "-" * 30)
+
+# نوع البيانات
+print("Type:", type(full_name))</div>
+      <div class="ide-output" id="output1">اضغط Run ▶</div>
+    </div>
+    <button class="btn" onclick="runCode('editor1', 'output1')">▶ Run Code</button>
+  </div>
+
+  <div class="callout callout-warn">
+    <h4>⚠️ تحذير مهم:</h4>
+    <p>مش ممكن تجمع نص مع رقم بـ <code>+</code> مباشرة!</p>
+    <div class="code-block"><span class="cmt"># ❌ خطأ!</span>
+<span class="fn">print</span>(<span class="str">"Age: "</span> + <span class="num">12</span>)
+
+<span class="cmt"># ✅ صح: حوّل الرقم لنص الأول</span>
+<span class="fn">print</span>(<span class="str">"Age: "</span> + <span class="fn">str</span>(<span class="num">12</span>))</div>
+  </div>
+</div>
+
+<!-- المستوى الثاني -->
+<div class="section">
+  <h2><span class="level-badge level-2">المستوى الثاني</span> 🟡 Indexing و Slicing</h2>
+
+  <h3>🐍 مثال 3: الوصول لحرف معين (Indexing)</h3>
+  <div class="code-block"><span class="var">word</span> = <span class="str">"Python"</span>
+
+<span class="fn">print</span>(word[<span class="num">0</span>])   <span class="cmt"># P (أول حرف)</span>
+<span class="fn">print</span>(word[<span class="num">1</span>])   <span class="cmt"># y</span>
+<span class="fn">print</span>(word[-<span class="num">1</span>])  <span class="cmt"># n (آخر حرف! 🪄)</span>
+<span class="fn">print</span>(word[-<span class="num">2</span>])  <span class="cmt"># o (قبل الأخير)</span></div>
+
+  <h3>🐍 مثال 4: تقطيع النصوص (Slicing)</h3>
+  <div class="code-block"><span class="var">word</span> = <span class="str">"Python"</span>
+
+<span class="fn">print</span>(word[<span class="num">0</span>:<span class="num">3</span>])   <span class="cmt"># Pyt (من 0 لـ 2)</span>
+<span class="fn">print</span>(word[<span class="num">2</span>:])    <span class="cmt"># thon (من 2 للآخر)</span>
+<span class="fn">print</span>(word[:<span class="num">4</span>])    <span class="cmt"># Pyth (من الأول لـ 3)</span>
+<span class="fn">print</span>(word[::-<span class="num">1</span>])  <span class="cmt"># nohtyP (عكس النص! 🪄)</span></div>
+
+  <div class="ide">
+    <div class="ide-header">
+      <span class="ide-title">🎮 جربها بنفسك</span>
+    </div>
+    <div class="ide-content">
+      <div class="ide-editor" contenteditable="true" id="editor2">name = "Mohammed"
+
+# Indexing
+print("First letter:", name[0])
+print("Last letter:", name[-1])
+
+# Slicing
+print("First 3:", name[0:3])
+print("Last 3:", name[-3:])
+
+# عكس النص
+print("Reversed:", name[::-1])</div>
+      <div class="ide-output" id="output2">اضغط Run ▶</div>
+    </div>
+    <button class="btn" onclick="runCode('editor2', 'output2')">▶ Run Code</button>
+  </div>
+
+  <div class="callout callout-tip">
+    <h4>💡 قاعدة Slicing:</h4>
+    <p><code>text[start:end]</code> → بيبدأ من start وبيقف <strong>قبل</strong> end</p>
+    <ul>
+      <li><code>[0:3]</code> = أحرف 0, 1, 2</li>
+      <li><code>[:4]</code> = من الأول لحد 3</li>
+      <li><code>[2:]</code> = من 2 للآخر</li>
+      <li><code>[::-1]</code> = عكس النص بالكامل</li>
+    </ul>
+  </div>
+</div>
+
+<!-- المستوى الثالث -->
+<div class="section">
+  <h2><span class="level-badge level-3">المستوى الثالث</span> 🔴 دوال النصوص القوية</h2>
+
+  <table class="compare-table">
+    <tr>
+      <th>الدالة</th>
+      <th>ماذا تفعل</th>
+      <th>مثال</th>
+      <th>النتيجة</th>
+    </tr>
+    <tr>
+      <td><code>len()</code></td>
+      <td>عدد الأحرف</td>
+      <td><code>len("Hi")</code></td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td><code>.upper()</code></td>
+      <td>حروف كبيرة</td>
+      <td><code>"hi".upper()</code></td>
+      <td>"HI"</td>
+    </tr>
+    <tr>
+      <td><code>.lower()</code></td>
+      <td>حروف صغيرة</td>
+      <td><code>"HI".lower()</code></td>
+      <td>"hi"</td>
+    </tr>
+    <tr>
+      <td><code>.replace()</code></td>
+      <td>استبدال</td>
+      <td><code>"cat".replace("c","b")</code></td>
+      <td>"bat"</td>
+    </tr>
+    <tr>
+      <td><code>.find()</code></td>
+      <td>البحث عن حرف</td>
+      <td><code>"Hi".find("i")</code></td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>.count()</code></td>
+      <td>عدّ التكرار</td>
+      <td><code>"banana".count("a")</code></td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td><code>.strip()</code></td>
+      <td>حذف المسافات</td>
+      <td><code>" hi ".strip()</code></td>
+      <td>"hi"</td>
+    </tr>
+    <tr>
+      <td><code>.split()</code></td>
+      <td>تقسيم لقائمة</td>
+      <td><code>"a,b".split(",")</code></td>
+      <td>["a","b"]</td>
+    </tr>
+    <tr>
+      <td><code>.startswith()</code></td>
+      <td>يبدأ بـ؟</td>
+      <td><code>"Hi".startswith("H")</code></td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td><code>.endswith()</code></td>
+      <td>ينتهي بـ؟</td>
+      <td><code>"Hi".endswith("i")</code></td>
+      <td>True</td>
+    </tr>
+  </table>
+
+  <h3>🐍 مثال 5: تجربة الدوال</h3>
+  <div class="code-block"><span class="var">text</span> = <span class="str">"  Hello Python World  "</span>
+
+<span class="fn">print</span>(text.<span class="fn">strip</span>())        <span class="cmt"># "Hello Python World"</span>
+<span class="fn">print</span>(text.<span class="fn">upper</span>())        <span class="cmt"># "  HELLO PYTHON WORLD  "</span>
+<span class="fn">print</span>(text.<span class="fn">lower</span>())        <span class="cmt"># "  hello python world  "</span>
+<span class="fn">print</span>(text.<span class="fn">replace</span>(<span class="str">"Python"</span>, <span class="str">"Java"</span>))
+<span class="fn">print</span>(<span class="fn">len</span>(text))           <span class="cmt"># 22 (بالمسافات!)</span></div>
+
+  <h3>🐍 مثال 6: البحث والعد</h3>
+  <div class="code-block"><span class="var">sentence</span> = <span class="str">"Python is great and Python is easy"</span>
+
+<span class="fn">print</span>(sentence.<span class="fn">count</span>(<span class="str">"Python"</span>))  <span class="cmt"># 2</span>
+<span class="fn">print</span>(sentence.<span class="fn">find</span>(<span class="str">"great"</span>))    <span class="cmt"># 12</span>
+<span class="fn">print</span>(sentence.<span class="fn">startswith</span>(<span class="str">"Python"</span>))  <span class="cmt"># True</span></div>
+
+  <div class="ide">
+    <div class="ide-header">
+      <span class="ide-title">🎮 جربها بنفسك</span>
+    </div>
+    <div class="ide-content">
+      <div class="ide-editor" contenteditable="true" id="editor3">name = "  ahmed ali  "
+
+# حذف المسافات
+clean = name.strip()
+print("Clean:", clean)
+
+# حروف كبيرة
+print("Upper:", clean.upper())
+
+# حروف كبيرة أول حرف بس
+print("Title:", clean.title())
+
+# استبدال
+print("Replace:", clean.replace("ahmed", "omar"))
+
+# عد الأحرف
+print("Count 'a':", clean.count("a"))
+
+# تقسيم
+words = clean.split(" ")
+print("Words:", words)</div>
+      <div class="ide-output" id="output3">اضغط Run ▶</div>
+    </div>
+    <button class="btn" onclick="runCode('editor3', 'output3')">▶ Run Code</button>
+  </div>
+</div>
+
+<!-- المستوى الرابع -->
+<div class="section">
+  <h2><span class="level-badge level-4">المستوى الرابع</span> 🟣 f-strings والنصوص الذكية</h2>
+
+  <p>الـ <strong>f-strings</strong> هي أسهل وأقوى طريقة لدمج المتغيرات جوه النصوص!</p>
+
+  <h3>🐍 مثال 7: f-strings</h3>
+  <div class="code-block"><span class="var">name</span> = <span class="str">"Ahmed"</span>
+<span class="var">age</span> = <span class="num">13</span>
+<span class="var">grade</span> = <span class="num">95</span>
+
+<span class="cmt"># الطريقة القديمة (صعبة)</span>
+<span class="fn">print</span>(<span class="str">"Name: "</span> + name + <span class="str">", Age: "</span> + <span class="fn">str</span>(age))
+
+<span class="cmt"># الطريقة الجديدة (f-string) ✨</span>
+<span class="fn">print</span>(<span class="str">f"Name: {name}, Age: {age}, Grade: {grade}"</span>)</div>
+
+  <h3>🐍 مثال 8: عمليات داخل f-strings</h3>
+  <div class="code-block"><span class="var">price</span> = <span class="num">150</span>
+<span class="var">discount</span> = <span class="num">20</span>
+
+<span class="fn">print</span>(<span class="str">f"Original: {price} EGP"</span>)
+<span class="fn">print</span>(<span class="str">f"Discount: {discount}%"</span>)
+<span class="fn">print</span>(<span class="str">f"Final Price: {price - (price * discount / 100)} EGP"</span>)</div>
+
+  <h3>🐍 مثال 9: دمج f-strings مع if</h3>
+  <div class="code-block"><span class="var">score</span> = <span class="num">85</span>
+
+<span class="kw">if</span> score >= <span class="num">90</span>:
+    result = <span class="str">"Excellent"</span>
+<span class="kw">elif</span> score >= <span class="num">70</span>:
+    result = <span class="str">"Good"</span>
+<span class="kw">else</span>:
+    result = <span class="str">"Needs Work"</span>
+
+<span class="fn">print</span>(<span class="str">f"Score: {score} → {result}"</span>)</div>
+
+  <div class="ide">
+    <div class="ide-header">
+      <span class="ide-title">🎮 جربها بنفسك</span>
+    </div>
+    <div class="ide-content">
+      <div class="ide-editor" contenteditable="true" id="editor4"># بطاقة الطالب
+name = "Sara"
+age = 14
+school = "Python Academy"
+grade = 92
+
+print("=" * 30)
+print(f"  📋 Student Card")
+print("=" * 30)
+print(f"  Name:   {name}")
+print(f"  Age:    {age}")
+print(f"  School: {school}")
+print(f"  Grade:  {grade}")
+print("=" * 30)
+
+# حساب
+print(f"\n  {name} will be {age + 1} next year")
+print(f"  Grade status: {'Pass ✅' if grade >= 50 else 'Fail ❌'}")</div>
+      <div class="ide-output" id="output4">اضغط Run ▶</div>
+    </div>
+    <button class="btn btn-primary" onclick="runCode('editor4', 'output4')">▶ Run Code</button>
+  </div>
+
+  <div class="callout callout-star">
+    <h4>🌟 القاعدة الذهبية:</h4>
+    <ul>
+      <li>✅ ضع حرف <code>f</code> قبل علامة التنصيص</li>
+      <li>✅ ضع المتغير أو العملية داخل <code>{ }</code></li>
+      <li>✅ تقدر تحط أي تعبير بايثون داخل الـ <code>{ }</code></li>
+    </ul>
+  </div>
+</div>
+
+<!-- المحاكي -->
+<div class="simulator">
+  <h3>🎮 محاكي النصوص التفاعلي</h3>
+  <p>اكتب أي نص وشاهد كيف تتعامل الدوال معاه!</p>
+
+  <div class="simulator-controls">
+    <div class="control-group">
+      <label>اكتب نص:</label>
+      <input type="text" id="sim-text" value="Hello Python">
+    </div>
+    <div class="control-group">
+      <label>الدالة:</label>
+      <select id="sim-action">
+        <option value="upper">.upper()</option>
+        <option value="lower">.lower()</option>
+        <option value="title">.title()</option>
+        <option value="reverse">عكس النص [::-1]</option>
+        <option value="len">len() - عدد الأحرف</option>
+        <option value="count_a">.count("a")</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="runSimulator()">▶️ شغّل الكود</button>
+
+  <div class="code-block" style="margin-top: 15px;">
+<span class="var">text</span> = <span class="str">"<span id="code-text">Hello Python</span>"</span>
+<span id="code-action">print(text.upper())</span>
+  </div>
+
+  <div style="margin-top: 15px;">
+    <strong>📤 النتيجة:</strong>
+    <div class="ide-output" id="sim-output" style="margin-top: 10px; min-height: 60px;">
+اضغط "شغّل الكود" لرؤية النتيجة...
+    </div>
+  </div>
+</div>
+
+<!-- المشروع -->
+<div class="section">
+  <h2>🎨 المشروع: مولد البطاقات الذكية 🎴</h2>
+  <p>هنعمل نظام بيولد بطاقات تعريفية جميلة باستخدام كل دوال النصوص!</p>
+
+  <div class="project-block">
+    <h3>🎴 مولد البطاقات</h3>
+    <div class="ide" style="height: 520px;">
+      <div class="ide-header">
+        <span class="ide-title">🎮 جرب المشروع</span>
+      </div>
+      <div class="ide-content">
+        <div class="ide-editor" contenteditable="true" id="project1"># ═══════════════════════════════════════
+# 🎴 مولد البطاقات الذكية
+# ═══════════════════════════════════════
+
+students = [
+    "  ahmed ali  ",
+    "  sara MOHAMED  ",
+    "  omar khaled  ",
+    "  laila hassan  "
+]
+
+print("🎴 SMART CARD GENERATOR")
+print("=" * 40)
+
+card_number = 1
+
+for raw_name in students:
+    # 1. تنظيف النص
+    clean = raw_name.strip()
+    
+    # 2. تنسيق الاسم (أول حرف كبير)
+    formatted = clean.title()
+    
+    # 3. تقسيم الاسم
+    parts = formatted.split(" ")
+    first_name = parts[0]
+    last_name = parts[1] if len(parts) > 1 else ""
+    
+    # 4. إنشاء اختصار
+    initials = first_name[0] + "." + last_name[0] + "."
+    
+    # 5. إنشاء ID فريد
+    student_id = f"STU-{card_number:03d}"
+    
+    # 6. طباعة البطاقة
+    print(f"\n┌{'─' * 30}┐")
+    print(f"│  🎓 {student_id}")
+    print(f"│  Name: {formatted}")
+    print(f"│  Initials: {initials}")
+    print(f"│  First: {first_name}")
+    print(f"│  Last: {last_name}")
+    print(f"│  Chars: {len(clean)}")
+    print(f"└{'─' * 30}┘")
+    
+    card_number = card_number + 1
+
+print(f"\n📊 Total cards: {len(students)}")</div>
+        <div class="ide-output" id="projectOut1">اضغط Run ▶</div>
+      </div>
+      <button class="btn btn-primary" onclick="runCode('project1', 'projectOut1')">▶ Run Project</button>
+    </div>
+  </div>
+
+  <div class="callout callout-star">
+    <h4>🌟 ما استخدمناه في المشروع:</h4>
+    <ul>
+      <li>✅ <code>.strip()</code> - تنظيف المسافات</li>
+      <li>✅ <code>.title()</code> - تنسيق الأحرف</li>
+      <li>✅ <code>.split()</code> - تقسيم النص</li>
+      <li>✅ <code>[0]</code> - الوصول لحرف</li>
+      <li>✅ <code>len()</code> - عد الأحرف</li>
+      <li>✅ <code>f-string</code> - تنسيق الإخراج</li>
+      <li>✅ <code>for</code> - المرور على القائمة</li>
+      <li>✅ <code>if</code> - اتخاذ قرار</li>
+    </ul>
+  </div>
+</div>
+
+<!-- الاختبار -->
+<div class="section">
+  <h2>🧠 اختبر معلوماتك - 10 أسئلة</h2>
+  <p>أجب عن الأسئلة التالية واختبر فهمك!</p>
+
+  <div class="quiz-container">
+    <div class="quiz-score" id="quizScore">النتيجة: 0 / 10</div>
+
+    <div class="quiz-question">
+      <h4>س1: كيف ننشئ نص في بايثون؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, true, 1)">باستخدام " " أو ' '</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 1)">باستخدام [ ]</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 1)">باستخدام { }</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 1)">بدون علامات</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س2: ما ناتج len("Hello")؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 2)">4</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 2)">5</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 2)">6</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 2)">خطأ</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س3: ما ناتج "Python"[0]؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, true, 3)">P</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 3)">y</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 3)">Python</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 3)">خطأ</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س4: ماذا تفعل .upper()؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 4)">تحذف الأحرف الكبيرة</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 4)">تحول كل الأحرف لكبيرة</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 4)">تحول أول حرف لكبير</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 4)">تعد الأحرف الكبيرة</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س5: ما ناتج "Hi" * 3؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 5)">Hi3</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 5)">HiHiHi</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 5)">Hi Hi Hi</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 5)">خطأ</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س6: ما ناتج "Python"[-1]؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 6)">P</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 6)">n</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 6)">خطأ</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 6)">None</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س7: ماذا تفعل .replace("a", "b")؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, true, 7)">تستبدل كل a بـ b</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 7)">تحذف a</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 7)">تضيف b</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 7)">تعد a</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س8: ما ناتج "Hello World".split(" ")؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, true, 8)">["Hello", "World"]</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 8)">"HelloWorld"</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 8)">خطأ</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 8)">11</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س9: ما الناتج؟</h4>
+      <div class="code-block">name = "Ali"
+print(f"Hello {name}")</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 9)">Hello name</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 9)">Hello Ali</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 9)">Hello {Ali}</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 9)">خطأ</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س10: ما ناتج "banana".count("a")؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 10)">2</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 10)">3</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 10)">4</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 10)">1</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مهام مميزة -->
+<div class="section">
+  <h2>🎯 5 مهام مميزة - تحدي المبرمجين!</h2>
+  <p>اختر المهمة التي تناسب مستواك وابدأ التحدي!</p>
+
+  <div class="tasks-container">
+    <div class="task task-easy">
+      <h4>
+        🥉 سهل - 20 نقطة
+        <span class="task-points">المهمة 1: بطاقتك الشخصية</span>
+      </h4>
+      <p>اعمل بطاقة تعريفية فيها: اسمك، عمرك، مدرستك. استخدم f-string لطباعتها بشكل جميل.</p>
+      <div class="hint">
+        💡 <strong>تلميح:</strong> استخدم <code>f"Name: {name}"</code>
+      </div>
+    </div>
+
+    <div class="task task-easy">
+      <h4>
+        🥉 سهل - 25 نقطة
+        <span class="task-points">المهمة 2: عاكس النصوص</span>
+      </h4>
+      <p>اكتب برنامج ياخد أي كلمة ويطبعها بالعكس. مثال: "Python" → "nohtyP"</p>
+      <div class="hint">
+        💡 <strong>تلميح:</strong> استخدم <code>word[::-1]</code>
+      </div>
+    </div>
+
+    <div class="task task-medium">
+      <h4>
+        🥈 متوسط - 35 نقطة
+        <span class="task-points">المهمة 3: محلل الجمل</span>
+      </h4>
+      <p>اكتب برنامج يحلل جملة:
+      <br>• عدد الأحرف
+      <br>• عدد الكلمات
+      <br>• عدد حرف معين (مثلاً "a")
+      <br>• الجملة بالعكس
+      </p>
+      <div class="hint">
+        💡 <strong>تلميح:</strong> استخدم <code>len()</code>, <code>.split()</code>, <code>.count()</code>, <code>[::-1]</code>
+      </div>
+    </div>
+
+    <div class="task task-medium">
+      <h4>
+        🥈 متوسط - 40 نقطة
+        <span class="task-points">المهمة 4: كاشف Palindrome</span>
+      </h4>
+      <p>Palindrome هو كلمة تتقرأ من الاتجاهين زي: "madam". اكتب برنامج يتحقق لو كلمة معينة palindrome ولا لأ.</p>
+      <div class="hint">
+        💡 <strong>تلميح:</strong> قارن الكلمة مع عكسها <code>word == word[::-1]</code>
+      </div>
+    </div>
+
+    <div class="task task-creative">
+      <h4>
+        🎨 إبداعي - 60 نقطة
+        <span class="task-points">المهمة 5: مولد كلمات السر</span>
+      </h4>
+      <p>اصنع مولد كلمات سر ذكي:
+      <br>• ياخد اسم المستخدم
+      <br>• يحوله لحروف كبيرة
+      <br>• يضيف أرقام عشوائية
+      <br>• يتحقق إن كلمة السر قوية (أكتر من 8 أحرف)
+      <br>• يطبع النتيجة بشكل جميل
+      </p>
+      <div class="hint">
+        💡 <strong>تلميح:</strong> استخدم <code>.upper()</code>, <code>len()</code>, <code>f-string</code>, <code>if</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- الملخص -->
+<div class="summary">
+  <h2>📋 ملخص المحاضرة</h2>
+
+  <div class="summary-grid">
+    <div class="summary-item">
+      <h4>📝 الإنشاء</h4>
+      <p><code>"text"</code> أو <code>'text'</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>🔗 الدمج</h4>
+      <p><code>"a" + "b"</code> أو <code>f"{a}"</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>🔢 الوصول</h4>
+      <p><code>text[0]</code> أو <code>text[-1]</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>✂️ التقطيع</h4>
+      <p><code>text[0:3]</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>📏 الطول</h4>
+      <p><code>len(text)</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>🔠 التحويل</h4>
+      <p><code>.upper()</code> / <code>.lower()</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>🔄 الاستبدال</h4>
+      <p><code>.replace("a","b")</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>🔪 التقسيم</h4>
+      <p><code>.split(" ")</code></p>
+    </div>
+  </div>
+
+  <h3>🎯 القواعد الذهبية:</h3>
+  <ul style="list-style: none; padding: 0;">
+    <li>✅ النصوص بتستخدم <code>" "</code> أو <code>' '</code></li>
+    <li>✅ أول حرف رقمه <code>0</code>، وآخر حرف <code>-1</code></li>
+    <li>✅ <code>f-strings</code> أسهل طريقة لدمج المتغيرات</li>
+    <li>✅ النصوص <strong>ما بتتغيرش</strong> (Immutable) - كل دالة بترجع نص جديد</li>
+    <li>✅ استخدم <code>str()</code> لتحويل الرقم لنص قبل الدمج</li>
+    <li>✅ <code>.strip()</code> مهم جداً لتنظيف بيانات المستخدم</li>
+  </ul>
+</div>
+
+<!-- المحاضرة القادمة -->
+<div class="next-lecture">
+  <span class="big-emoji">🔁</span>
+  <h2>المحاضرة القادمة</h2>
+  <h3>الحلقات التكرارية: for</h3>
+  <p>تعلّم كيف تكرر الأوامر تلقائيًا بدون ملل!</p>
+  <p>🚀 هنعمل ألعاب وعدّادات ذكية!</p>
+</div>
+
+<!-- الاقتباس الختامي -->
+<div class="footer-quote">
+  <p>🌟 <strong>تذكروا دائمًا:</strong></p>
+  <p>النصوص = لغة البرنامج 📿</p>
+  <p>كلما مارست أكثر، أصبحت أقوى! 💪</p>
+  <p>أنتم مبرمجون رائعون! 🚀</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+function outf(text) {
+  var el = document.getElementById(window._outId);
+  if (el) {
+    el.innerHTML += text.replace(/\n/g, '<br>').replace(/ /g, '&nbsp;');
+  }
+}
+
+function builtinRead(x) {
+  if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x.filename] === undefined)
+    throw "File not found: '" + x.filename + "'";
+  return Sk.builtinFiles["files"][x.filename];
+}
+
+function runCode(editorId, outId) {
+  window._outId = outId;
+  var editor = document.getElementById(editorId);
+  var prog = editor.innerText || editor.textContent;
+  var out = document.getElementById(outId);
+  out.innerHTML = '';
+  out.style.color = '#0f0';
+
+  Sk.pre = outId;
+  Sk.configure({
+    output: outf,
+    read: builtinRead,
+    __future__: Sk.python3,
+    inputfun: function(prompt) { return window.prompt(prompt) || ""; },
+    inputfunTakesPrompt: true
+  });
+
+  Sk.misceval.asyncToPromise(function() {
+    return Sk.importMainWithBody("<stdin>", false, prog, true);
+  }).then(function() {
+  }).catch(function(err) {
+    out.style.color = '#f87171';
+    out.innerHTML = "❌ Error: " + err.toString();
+  });
+}
+
+function runSimulator() {
+  var text = document.getElementById('sim-text').value;
+  var action = document.getElementById('sim-action').value;
+
+  document.getElementById('code-text').textContent = text;
+
+  var output = document.getElementById('sim-output');
+  var result = '';
+
+  switch(action) {
+    case 'upper':
+      document.getElementById('code-action').textContent = 'print(text.upper())';
+      result = text.toUpperCase();
+      break;
+    case 'lower':
+      document.getElementById('code-action').textContent = 'print(text.lower())';
+      result = text.toLowerCase();
+      break;
+    case 'title':
+      document.getElementById('code-action').textContent = 'print(text.title())';
+      result = text.replace(/\w\S*/g, function(w) {
+        return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+      });
+      break;
+    case 'reverse':
+      document.getElementById('code-action').textContent = 'print(text[::-1])';
+      result = text.split('').reverse().join('');
+      break;
+    case 'len':
+      document.getElementById('code-action').textContent = 'print(len(text))';
+      result = text.length.toString();
+      break;
+    case 'count_a':
+      document.getElementById('code-action').textContent = 'print(text.count("a"))';
+      var count = (text.match(/a/gi) || []).length;
+      result = count.toString();
+      break;
+  }
+
+  output.style.color = '#0f0';
+  output.innerHTML = result;
+}
+
+var score = 0;
+var answered = {};
+
+function checkAnswer(element, isCorrect, qNum) {
+  if (answered[qNum]) return;
+  answered[qNum] = true;
+
+  var parent = element.parentElement;
+  var options = parent.querySelectorAll('.quiz-option');
+
+  options.forEach(function(opt) {
+    opt.style.pointerEvents = 'none';
+  });
+
+  if (isCorrect) {
+    element.classList.add('correct');
+    element.innerHTML += ' ✅';
+    score++;
+  } else {
+    element.classList.add('wrong');
+    element.innerHTML += ' ❌';
+    options.forEach(function(opt) {
+      var onclickAttr = opt.getAttribute('onclick');
+      if (onclickAttr && onclickAttr.includes('true')) {
+        opt.classList.add('correct');
+      }
+    });
+  }
+
+  document.getElementById('quizScore').textContent = 'النتيجة: ' + score + ' / 10';
+}
+</script>
+
+</body>
+</html>
